@@ -221,7 +221,7 @@ def mc(q, n, key, cls="pq"):
 
 DEFS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="memb" width="10" height="30" patternUnits="userSpaceOnUse">
 <path d="M3.6 6V14M6.4 6V14M3.6 24V16M6.4 24V16" stroke="#c9973a" stroke-width="1.3"/><circle cx="5" cy="5" r="4" fill="#d9663f"/><circle cx="5" cy="25" r="4" fill="#d9663f"/></pattern></defs></svg>'''
-LICENSE = '''<aside class="lic" aria-label="רישיון"><b>© 2026 כל הזכויות שמורות.</b> התוכן באתר מיועד ללימוד בתוך האתר בלבד. אסור להעתיק, לצלם, להוריד, להפיץ, לפרסם, לתרגם או לשנות אותו, כולו או חלקו, ואסור להשתמש בו מחוץ לאתר בכל דרך שהיא, בלי אישור מראש ובכתב מבעלי האתר. הזכויות בחומרי הקורס ובמבחן לדוגמה שייכות לבעליהן.</aside>'''
+LICENSE = '''<aside class="lic" aria-label="רישיון"><b>© 2026 כל הזכויות שמורות.</b> התוכן באתר מיועד ללימוד בתוך האתר בלבד. אסור להעתיק, לצלם, להוריד, להפיץ, לפרסם, לתרגם או לשנות אותו, כולו או חלקו, ואסור להשתמש בו מחוץ לאתר בכל דרך שהיא, בלי אישור מראש ובכתב מבעלי האתר. מותר להדפיס ללימוד אישי. הזכויות בחומרי הקורס ובמבחן לדוגמה שייכות לבעליהן.</aside>'''
 def page(fn, title, desc, body, part="", scripts=("site.js",), nav=""):
     links = "".join(f'<a class="pill{" on" if c[0]==nav else ""}" data-part="{c[0]}" href="{c[0]}.html">{c[2]}</a>' for c in CH)
     body = glossary.link(body, fn)

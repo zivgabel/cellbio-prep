@@ -82,13 +82,14 @@ def make():
     rg(hexa(0, 0)); rg(hexa(s3, 0)); rg(hexa(1.5 * s3, 1.5)); x = 1.5 * s3 + s3 / 2
     rg([(x, 1), (x + .951, 1 - .309), (x + 1.539, 1.5), (x + .951, 2.309), (x, 2)])
     m = new("acetylcoa"); a = m.at("C", 0, 0); [m.on(a, "H", t, .8) for t in (120, 180, 240)]; b = m.on(a, "C", 0, 1.05); m.on(b, "O", 90, 1, 2); s = m.on(b, "S", -30, 1.2); m.on(s, "X", 25, 1.2)
+    m = new("pyruvate"); a = m.at("C", 0, 0); [m.on(a, "H", t, .8) for t in (120, 180, 240)]; b = m.on(a, "C", 0, 1.05); m.on(b, "O", 90, 1, 2); c = m.on(b, "C", 0, 1.1); m.on(c, "O", 60, 1, 2); m.on(c, "O-", -60)
     m = new("aminoacid"); c = m.at("C", 0, 0); n = m.on(c, "N", 180, 1.1); m.on(n, "H", 120, .78); m.on(n, "H", 240, .78); m.on(c, "H", 90, .8); m.on(c, "R", -90, 1.25)
     k = m.on(c, "C", 0, 1.1); m.on(k, "O", 60, 1, 2); o = m.on(k, "O", -60); m.on(o, "H", 0, .78)
     return D
 M = make()
 # picture name -> [(molecule, centre x, centre y, px per bond)]
 PLACE = {k: [(k, 160, y, s)] for k, y, s in (("phosphate", 95, 46), ("sulfate", 95, 46), ("hydroxyl", 95, 62), ("carboxyl", 92, 52), ("amino", 95, 56), ("methyl", 95, 56), ("glycerol", 95, 41),
-         ("glucose", 92, 32), ("nucleotide", 90, 25), ("atp", 88, 24), ("urea", 92, 44), ("steroid", 88, 34), ("acetylcoa", 92, 48), ("aminoacid", 88, 42))}
+         ("glucose", 92, 32), ("nucleotide", 90, 25), ("atp", 88, 24), ("urea", 92, 44), ("steroid", 88, 34), ("acetylcoa", 92, 48), ("pyruvate", 84, 46), ("aminoacid", 88, 42))}
 PLACE.update(covalent=[("water", 160, 88, 66)], doublebond=[("ethane", 82, 85, 36), ("ethene", 240, 85, 40)], pentoses=[("ribose", 80, 84, 27), ("deoxyribose", 238, 84, 27)],
              bases=[("adenine", 95, 88, 33), ("cytosine", 246, 88, 33)], oils=[("benzene", 80, 85, 33), ("butane", 232, 85, 34)])
 RAD = {"H": .27, "P": .43, "S": .43, "R": .55, "X": .5}
