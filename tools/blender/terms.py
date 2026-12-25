@@ -198,3 +198,10 @@ def f():
     vs = [Vector((c.x * math.cos(2 * math.pi * k / K), c.x * math.sin(2 * math.pi * k / K), c.y)) * S for c in cu for k in range(K)]; n = len(cu)
     fs = [(i * K + k, (i + 1) * K + k, (i + 1) * K + (k + 1) % K, i * K + (k + 1) % K) for i in range(n - 1) for k in range(K)]; me = mesh(vs, fs, "red")
     for x, y, a, b, s in ((80, 76, -35, 20, 1.), (190, 98, -62, -12, 1.), (270, 62, -10, 30, .8)): o = link(me, P(x, y)); o.rotation_euler = (math.radians(a), math.radians(b), 0); o.scale = (s,) * 3
+@term("coa")
+def f():
+    for y, load in ((46, False), (128, True)):
+        blob(52, y, 30, 24, "purple", 24, 3, .15); tube([(80, y), (110, y - 7), (140, y + 7), (170, y - 7), (200, y)], 10, "teal", -4)
+        ball(214, y, 15, "yellow", 4)
+        if load: tube([(214, y), (292, y)], 5, "grey", -6, smooth=0); ball(252, y, 14, EL["C"]); ball(286, y, 14, EL["C"])
+        else: tube([(214, y), (244, y)], 5, "grey", -6, smooth=0); ball(243, y, 10, "white")

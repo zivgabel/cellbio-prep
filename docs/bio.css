@@ -58,3 +58,6 @@ section.topic>*+*{margin-block-start:1em}section.topic>.check{margin-block-start
 /* 3D figures: rendered picture below, text and arrows above it */
 .r3 text{stroke:var(--card);stroke-width:4px;stroke-linejoin:round}.r3 text.w{stroke:rgba(20,24,32,.55);stroke-width:3px}
 .r3 path[class^="l"]:not([class^="ln"]){stroke-width:3}
+/* licence notice on every page */
+.lic{max-width:var(--wide);margin:28px auto 0;padding:14px 16px 84px;border-top:1px solid var(--rule);font-size:.86rem;line-height:1.6;color:var(--ink-2);text-align:center}
+@media print{.lic{padding-bottom:0}}
