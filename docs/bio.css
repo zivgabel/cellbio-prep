@@ -55,3 +55,6 @@ section.topic>*+*{margin-block-start:1em}section.topic>.check{margin-block-start
 .codons td{line-height:1.75;white-space:nowrap;font-size:.92rem}.codons b{font-family:ui-monospace,Consolas,monospace}.codons .stop{color:var(--red);font-weight:700}.codons .start{color:var(--green);font-weight:700}
 @media (max-width:640px){figure:not(.xfig)::before{content:"איור רחב: אפשר לגלול הצידה ←";position:sticky;inset-inline-start:0;display:inline-block;font-size:.75rem;color:var(--ink-2);margin-bottom:4px}}
 @media print{figure::before{display:none!important}}
+/* 3D figures: rendered picture below, text and arrows above it */
+.r3 text{stroke:var(--card);stroke-width:4px;stroke-linejoin:round}.r3 text.w{stroke:rgba(20,24,32,.55);stroke-width:3px}
+.r3 path[class^="l"]:not([class^="ln"]){stroke-width:3}

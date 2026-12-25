@@ -235,6 +235,7 @@ def page(fn, title, desc, body, part="", scripts=("site.js",), nav=""):
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="exam.css">
 <link rel="stylesheet" href="bio.css">
+<link rel="stylesheet" href="notes.css">
 <script data-goatcounter="https://zivgabel.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body{f' data-part="{part}"' if part else ''}>
@@ -245,7 +246,7 @@ def page(fn, title, desc, body, part="", scripts=("site.js",), nav=""):
 <button class="pill btn" id="themeBtn" type="button">מצב תצוגה</button>
 </div></nav>
 {body}
-{"".join(f'<script src="{x}"></script>' for x in scripts)}
+{"".join(f'<script src="{x}"></script>' for x in (*scripts, "notes.js"))}
 </body>
 </html>'''
     if "[[" in s: errors.append(f"{fn}: unexpanded macro")

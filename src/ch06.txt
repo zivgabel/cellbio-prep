@@ -25,12 +25,12 @@ Met–Phe–Trp
 לרוב חומצות האמינו יש כמה קודונים. למשל, ל-Gly יש ארבעה. בכיוון ההפוך, מ-mRNA לחלבון, התשובה יחידה.
 
 ## trna | tRNA: המתרגם
-<svg viewBox="0 0 700 270" role="img" aria-label="tRNA טעון בחומצת אמינו מול קודון">
-<path d="M330 60v52H270a18 18 0 0 0 0 36h60v52h40v-52h60a18 18 0 0 0 0-36h-60V60z" class="sgreen o"/>
-<circle cx="350" cy="38" r="24" class="yellow"/>[[350,44,b,m|Met]] [[390,42,sm,l|חומצת אמינו, בקצה 3']]
-<rect x="310" y="196" width="26" height="28" class="purple"/><rect x="338" y="196" width="26" height="28" class="purple"/><rect x="366" y="196" width="26" height="28" class="purple"/>[[323,215,w,m|U]] [[351,215,w,m|A]] [[379,215,w,m|C]]
-<path class="lred" d="M120 256H600"/><rect x="310" y="232" width="26" height="28" class="red"/><rect x="338" y="232" width="26" height="28" class="red"/><rect x="366" y="232" width="26" height="28" class="red"/>[[323,251,w,m|A]] [[351,251,w,m|U]] [[379,251,w,m|G]]
-[[298,215,tr,r|3']] [[404,215,tr,l|5']] [[105,260,tr,m|5']] [[615,260,tr,m|3']] [[450,215,b,l|אנטיקודון]] [[450,247,b,l|קודון ב-mRNA]]
+<svg class="r3" viewBox="0 0 700 270" role="img" aria-label="tRNA טעון בחומצת אמינו מול קודון">
+<image href="img/ch06-1.webp" width="700" height="270"/>
+[[350,44,b,m|Met]] [[390,42,sm,l|חומצת אמינו, בקצה 3']]
+[[323,215,w,m|U]] [[351,215,w,m|A]] [[379,215,w,m|C]]
+[[323,251,w,m|A]] [[351,251,w,m|U]] [[379,251,w,m|G]]
+[[298,215,tr,r|3']] [[404,215,tr,l|5']] [[105,260,tr,m|5']] [[615,260,tr,m|3']] [[450,206,b,l|אנטיקודון]] [[450,232,b,l|קודון ב-mRNA]]
 [[240,136,b,r|tRNA]]
 </svg>
 ^ הקודון והאנטיקודון אנטי-מקבילים. לכן האנטיקודון של Met, כשכותבים אותו מ-5', הוא ==CAU==.
@@ -52,11 +52,10 @@ Met–Phe–Trp
 הריבוזום בודק רק את ההתאמה בין הקודון לאנטיקודון. הוא לא בודק איזו חומצה מחוברת ל-tRNA.
 
 ## ribo | הריבוזום וסוגי ה-RNA
-<svg viewBox="0 0 700 270" role="img" aria-label="מבנה הריבוזום ושלושת האתרים">
-<path class="sblue o" d="M190 175c-10-110 60-150 160-150s170 40 160 150z"/><rect x="180" y="185" width="340" height="50" rx="25" class="sorange o"/>
-<rect x="225" y="90" width="70" height="85" rx="8" class="sgrey o"/><rect x="315" y="90" width="70" height="85" rx="8" class="sgreen o"/><rect x="405" y="90" width="70" height="85" rx="8" class="syellow o"/>
+<svg class="r3" viewBox="0 0 700 270" role="img" aria-label="מבנה הריבוזום ושלושת האתרים">
+<image href="img/ch06-2.webp" width="700" height="270"/>
 [[260,140,big,m|E]] [[350,140,big,m|P]] [[440,140,big,m|A]]
-<path class="lred" d="M110 180H600"/>[[95,185,tr,m|5']] [[615,185,tr,m|3']]
+[[95,185,tr,m|5']] [[615,185,tr,m|3']]
 [[350,60,b,m|תת-יחידה גדולה]] [[350,215,b,m|תת-יחידה קטנה]]
 [[665,110,sm,r|A: כניסה]] [[665,130,sm,r|P: השרשרת]] [[665,150,sm,r|E: יציאה]] [[>270,255,430,255,ln-ac]] [[350,268,xs,m|כיוון התנועה של הריבוזום]]
 </svg>
@@ -88,11 +87,9 @@ tRNA ו-rRNA פועלים כמולקולות RNA.
 # פקטורי ההתחלה עוזבים, ותת-היחידה הגדולה מצטרפת. ה-tRNA של מתיונין נמצא ב**אתר P**.
 :::
 ### 2. התארכות (אלונגציה)
-<svg viewBox="0 0 720 270" role="img" aria-label="מחזור ההתארכות בתרגום">
-<g><rect x="25" y="70" width="190" height="80" rx="24" class="sblue o"/><rect x="265" y="70" width="190" height="80" rx="24" class="sblue o"/><rect x="505" y="70" width="190" height="80" rx="24" class="sblue o"/><path class="lred" d="M10 158H230M250 158H470M490 158H712"/></g>
+<svg class="r3" viewBox="0 0 720 270" role="img" aria-label="מחזור ההתארכות בתרגום">
+<image href="img/ch06-3.webp" width="720" height="270"/>
 [[50,140,sm,m|E]] [[120,140,sm,m|P]] [[190,140,sm,m|A]] [[290,140,sm,m|E]] [[360,140,sm,m|P]] [[430,140,sm,m|A]] [[530,140,sm,m|E]] [[600,140,sm,m|P]] [[670,140,sm,m|A]]
-<g class="green"><rect x="108" y="85" width="24" height="38" rx="6"/><rect x="348" y="85" width="24" height="38" rx="6"/><rect x="518" y="85" width="24" height="38" rx="6"/></g><g class="purple"><rect x="178" y="85" width="24" height="38" rx="6"/><rect x="418" y="85" width="24" height="38" rx="6"/><rect x="588" y="85" width="24" height="38" rx="6"/></g>
-<g class="yellow"><circle cx="120" cy="72" r="9"/><circle cx="120" cy="54" r="9"/><circle cx="120" cy="36" r="9"/><circle cx="190" cy="72" r="9"/><circle cx="430" cy="72" r="9"/><circle cx="430" cy="54" r="9"/><circle cx="430" cy="36" r="9"/><circle cx="430" cy="18" r="9"/><circle cx="600" cy="72" r="9"/><circle cx="600" cy="54" r="9"/><circle cx="600" cy="36" r="9"/><circle cx="600" cy="18" r="9"/></g>
 [[~375,55,395,25,416,45,lred]] [[>550,175,650,175,ln-ac]]
 [[120,205,b,m|א. כניסה ל-A]] [[120,225,sm,m|אנטיקודון מתאים לקודון]] [[360,205,b,m|ב. קשר פפטידי]] [[360,225,sm,m|השרשרת עוברת ל-A]] [[600,205,b,m|ג. תזוזה של 3 נוקלאוטידים]] [[600,225,sm,m|A הופך ל-P, ‏P הופך ל-E]]
 </svg>
@@ -115,11 +112,12 @@ tRNA ו-rRNA פועלים כמולקולות RNA.
 
 ## frame | מסגרת קריאה ומוטציות
 אפשר לחלק כל רצף לשלישיות בשלוש דרכים. ה-AUG קובע איזו מהן נכונה.
-<svg viewBox="0 0 700 210" role="img" aria-label="הסטת מסגרת קריאה אחרי חסר של נוקלאוטיד">
-[[690,30,b,r|תקין]] [[30,60,sm,l|AC]] <g class="blue"><rect x="60" y="42" width="76" height="28" rx="5"/><rect x="142" y="42" width="76" height="28" rx="5"/><rect x="224" y="42" width="76" height="28" rx="5"/><rect x="306" y="42" width="76" height="28" rx="5"/><rect x="388" y="42" width="76" height="28" rx="5"/></g><rect x="470" y="42" width="76" height="28" rx="5" class="red"/>
+<svg class="r3" viewBox="0 0 700 210" role="img" aria-label="הסטת מסגרת קריאה אחרי חסר של נוקלאוטיד">
+<image href="img/ch06-4.webp" width="700" height="210"/>
+[[690,30,b,r|תקין]] [[30,60,sm,l|AC]]
 [[98,62,w,m|AUG]] [[180,62,w,m|CUC]] [[262,62,w,m|AGC]] [[344,62,w,m|GUU]] [[426,62,w,m|ACC]] [[508,62,w,m|UAA]]
 [[98,88,sm,m|Met]] [[180,88,sm,m|Leu]] [[262,88,sm,m|Ser]] [[344,88,sm,m|Val]] [[426,88,sm,m|Thr]] [[508,88,tr,m|עצירה]]
-[[690,125,b,r|C אחד נמחק]] [[30,155,sm,l|AC]] <rect x="60" y="137" width="76" height="28" rx="5" class="blue"/><g class="orange"><rect x="142" y="137" width="76" height="28" rx="5"/><rect x="224" y="137" width="76" height="28" rx="5"/><rect x="306" y="137" width="76" height="28" rx="5"/><rect x="388" y="137" width="76" height="28" rx="5"/><rect x="470" y="137" width="76" height="28" rx="5"/><rect x="552" y="137" width="76" height="28" rx="5"/></g>
+[[690,125,b,r|C אחד נמחק]] [[30,155,sm,l|AC]]
 [[98,157,w,m|AUG]] [[180,157,w,m|UCA]] [[262,157,w,m|GCG]] [[344,157,w,m|UUA]] [[426,157,w,m|CCU]] [[508,157,w,m|AAC]] [[590,157,w,m|CAG]]
 [[98,183,sm,m|Met]] [[180,183,sm,m|Ser]] [[262,183,sm,m|Ala]] [[344,183,sm,m|Leu]] [[426,183,sm,m|Pro]] [[508,183,sm,m|Asn]] [[590,183,sm,m|Gln]]
 </svg>
@@ -160,12 +158,13 @@ tRNA ו-rRNA פועלים כמולקולות RNA.
 
 ## prot | יוביקוויטין ופרוטאוזום
 **הפרוטאוזום** מפרק חלבונים בתא. הוא נמצא ב**ציטוזול ובגרעין**, ומהווה כ-1% מחלבוני התא. הוא מפרק רק חלבונים שסומנו ב**שרשרת יוביקוויטין**.
-<svg viewBox="0 0 720 260" role="img" aria-label="סימון ביוביקוויטין ופירוק בפרוטאוזום">
-<circle cx="60" cy="90" r="26" class="blue"/>[[60,96,w,m|E1]] <circle cx="60" cy="50" r="11" class="yellow"/>[[60,150,b,m|E1]] [[60,168,sm,m|מפעיל, ATP]]
-[[>100,90,140,90,ln]] <circle cx="180" cy="90" r="26" class="green"/>[[180,96,w,m|E2]] <circle cx="180" cy="50" r="11" class="yellow"/>[[180,150,b,m|E2]] [[180,168,sm,m|נושא]]
-[[>220,90,260,90,ln]] <circle cx="300" cy="100" r="24" class="green"/><rect x="318" y="80" width="46" height="46" rx="8" class="orange"/>[[298,106,w,m|E2]] [[344,108,w,m|E3]] <path class="lred" d="M368 100c20-30 30 20 45-5s10 40-15 35"/>[[330,150,b,m|E3]] [[330,168,sm,m|מזהה את החלבון]]
-[[>435,90,470,90,ln]] <path class="lred" d="M490 100c20-30 30 20 45-5s10 40-15 35"/><g class="yellow"><circle cx="505" cy="72" r="9"/><circle cx="517" cy="57" r="9"/><circle cx="531" cy="44" r="9"/><circle cx="547" cy="33" r="9"/></g>[[515,150,b,m|שרשרת]] [[515,168,sm,m|"כרטיס כניסה"]]
-[[>565,90,600,90,ln]] <rect x="622" y="35" width="66" height="26" rx="8" class="purple"/><rect x="628" y="64" width="54" height="56" rx="4" class="spurple o"/><rect x="622" y="123" width="66" height="26" rx="8" class="purple"/>[[655,53,w,m|19S]] [[655,97,b,m|20S]] [[655,141,w,m|19S]]
+<svg class="r3" viewBox="0 0 720 260" role="img" aria-label="סימון ביוביקוויטין ופירוק בפרוטאוזום">
+<image href="img/ch06-5.webp" width="720" height="260"/>
+[[60,96,w,m|E1]] [[60,150,b,m|E1]] [[60,168,sm,m|מפעיל, ATP]]
+[[>100,90,140,90,ln]] [[180,96,w,m|E2]] [[180,150,b,m|E2]] [[180,168,sm,m|נושא]]
+[[>220,90,260,90,ln]] [[298,106,w,m|E2]] [[344,108,w,m|E3]] [[330,150,b,m|E3]] [[330,168,sm,m|מזהה את החלבון]]
+[[>435,90,470,90,ln]] [[515,150,b,m|שרשרת]] [[515,168,sm,m|"כרטיס כניסה"]]
+[[>565,90,600,90,ln]] [[655,53,w,m|19S]] [[655,97,b,m|20S]] [[655,141,w,m|19S]]
 [[655,168,b,m|פרוטאוזום]] [[655,190,sm,m|יוצאים פפטידים]] [[330,230,sm,m|צהוב: יוביקוויטין, חלבון קטן של 76 חומצות אמינו. היוביקוויטין עצמו ממוחזר.]]
 </svg>
 | מרכיב | תפקיד |
