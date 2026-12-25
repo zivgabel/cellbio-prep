@@ -2,7 +2,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from kit import *
-from scenes import ladder, pump, pent, turned, vtail
+from scenes import ladder, pump, pent, turned, vtail, fatty, proteasome
 import mols
 EL = {"C": "7b8494", "H": "white", "O": "red", "N": "blue", "P": "orange", "S": "yellow", "R": "green", "X": "lgrey"}
 def term(name): return fig("g-" + name, 320, 190)
@@ -205,3 +205,68 @@ def f():
         ball(214, y, 15, "yellow", 4)
         if load: tube([(214, y), (292, y)], 5, "grey", -6, smooth=0); ball(252, y, 14, EL["C"]); ball(286, y, 14, EL["C"])
         else: tube([(214, y), (244, y)], 5, "grey", -6, smooth=0); ball(243, y, 10, "white")
+# ---------------------------------------------------------------- terms that have their own chapter
+@term("lysosome")
+def f():
+    bowl(ell(160, 86, 76, 72), 66, 9, "red", "lred"); blob(86, 86, 16, 22, "purple", 20, 1, .15, h=6); r = random.Random(1)
+    for i, p in enumerate(((148, 50), (186, 58), (126, 80), (196, 98), (158, 122), (124, 114))): blob(*p, 11, 9.5, "orange", 10, i, .25, h=-18, sub=4)
+    for i in range(12): a = r.random() * 6.28; q = 50 * r.random() ** .5; ball(160 + q * math.cos(a), 86 + q * math.sin(a), 3.6, "yellow", -8)
+@term("autophagy")
+def f():
+    bowl(ell(92, 84, 66, 66), 56, 6, "green", "lgreen"); bowl(ell(92, 84, 55, 55), 48, 5, "green", "lgreen", -4); mito(92, 84, 37, 21); blob(260, 84, 34, 34, "red", 32, 2, .07)
+@term("symporter")
+def f():
+    mem(10, 100, 300, 58, holes=((86, 30), (234, 30)))
+    for x, c in ((86, "purple"), (234, "orange")):
+        for e in (-1, 1): blob(x + e * 17, 97, 19, 40, c, 24, x + e, .13, rot=8 * e)
+    for x, y, c in ((74, 34, "yellow"), (98, 34, "green"), (222, 34, "yellow"), (246, 160, "green")): ball(x, y, 8, c, 40)
+@term("diffusion")
+def f():
+    mem(10, 104, 300, 58, holes=((234, 30),))
+    for e in (-1, 1): blob(234 + e * 17, 101, 19, 40, "teal", 24, 5 + e, .13, rot=8 * e)
+    balls(((50, 34), (72, 22), (90, 38), (108, 24), (80, 160)), 6.5, "red", 30)
+    for x, y in ((206, 32), (234, 22), (262, 34), (234, 162)): turned(lambda: hexslab(x, y, 10, "orange", 30), (x, y), 0)
+@term("porin")
+def f():
+    mem(10, 100, 300, 58, holes=((160, 40),)); cyl(160, 96, 38, 62, "teal", tilt=30, hole=22)
+    balls(((130, 26), (160, 20), (188, 30), (146, 40), (174, 166)), 6.5, "orange", 40)
+@term("translocator")
+def f():
+    mem(10, 100, 300, 58, holes=((160, 34),))
+    for e in (-1, 1): blob(160 + e * 22, 97, 19, 40, "blue", 24, 3 + e, .13)
+    chain("M96 28C130 14 160 30 160 60V136C160 160 184 166 214 156", 7, "red", 26)
+@term("fattyacid")
+def f(): fatty(66, 40, 14); fatty(66, 104, 13, 6)
+@term("triglyceride")
+def f():
+    tube("M78 42V138", 9, "orange")
+    for y in (42, 90, 138):
+        ball(78, y, 15, "orange"); ball(98, y, 9, "red", 6)
+        for k in range(13): ball(112 + k * 13, y + (5 if k % 2 else -5), 8, "blue"); ball(112 + k * 13, y + (12 if k % 2 else -12), 4.5, "white", 5)
+@term("chromatin")
+def f():
+    pts = []
+    for i in range(6):
+        x, y = 30 + i * 25, 74 if i % 2 else 104; ball(x, y, 12, "orange")
+        pts += [(x + 14 * math.cos(q), y + 14 * math.sin(q) * .5, 14 * math.sin(q + 1.6)) for q in [k * .5 - 2 for k in range(18)]]
+    tube([(12, 90)] + pts + [(176, 90)], 4, "blue", smooth=1); chroma(262, 88, 118, 22, "purple", "purple")
+@term("lamin")
+def f():
+    bowl(ell(160, 86, 118, 74), 66, 9, "purple", "lpurple"); r = random.Random(2)
+    for k in range(3): tube([(160 + (104 - 3 * k) * math.cos(a), 86 + (60 - 3 * k) * math.sin(a), -4 - 7 * k + 3 * math.sin(a * 9 + k * 2)) for a in [i * 2 * math.pi / 90 for i in range(91)]], 4.5, "green", smooth=0)
+    chrom_tangle(160, 86, 66, 36, "blue", 5, 3, 80, -14, 24); chrom_tangle(160, 86, 66, 36, "red", 5, 6, 60, -14, 24)
+@term("promoter")
+def f(): ladder(12, 308, 76, 104, "blue", "orange"); box(54, 62, 76, 56, 12, "green", 34, bev=8); blob(92, 58, 34, 25, "purple", 28, 2, .15, h=10)
+@term("tfactor")
+def f():
+    ladder(12, 308, 86, 114, "blue", "orange"); box(120, 72, 72, 56, 12, "green", 34, bev=8); blob(162, 60, 34, 25, "purple", 28, 2, .15, h=10)
+    blob(66, 82, 22, 27, "yellow", 24, 4, .2, h=8); blob(108, 72, 17, 20, "teal", 22, 5, .2, h=14)
+@term("ubiquitin")
+def f():
+    blob(66, 96, 38, 36, "orange", 32, 4, .18); folded(136, 98, 33, "red", 7.5, 4, 40); balls(((158, 62), (178, 47), (200, 38), (223, 36)), 11, "yellow", 6)
+@term("proteasome")
+def f():
+    proteasome(160, 96, 1.05); chain("M40 26C80 6 120 40 150 14C158 8 160 20 160 34", 5.5, "red", 4)
+    for x, y in ((214, 142), (240, 124), (246, 154)): chain(f"M{x} {y}q10 -7 22 0", 5, "red", 6)
+@term("adaptor")
+def f(): blob(66, 86, 40, 38, "blue", 34, 2, .16); blob(254, 86, 40, 38, "green", 34, 6, .16); blob(160, 86, 56, 19, "yellow", 20, 3, .12, h=8)

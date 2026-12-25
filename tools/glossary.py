@@ -104,7 +104,7 @@ def build(page, lines, inl, iso, fig, CH, DOCS):
         if n not in used: ERR.append("glossary: unused picture " + n)
     toc = "".join(f'<a href="#s-{a}">{b}</a>' for a, b, _ in SECS)
     leg = "".join(f'<span><i style="background:{c}"></i>{n}</span>' for c, n in (("#7b8494", "פחמן C"), ("#d9534f", "חמצן O"), ("#3f7fd0", "חנקן N"), ("#fff", "מימן H"), ("#ee8a2a", "זרחן P"), ("#f2c230", "גופרית S"), ("#d5d8de", "שאר המולקולה")))
-    page("glossary.html", "מושגי יסוד – ביולוגיה של התא", "הסבר קצר ואיור לכל מושג שמופיע בחומר בלי הסבר", f'''<header class="part-head"><div class="d">מילים לא מוכרות</div><h1>מושגי יסוד</h1><p>{len(T)} מושגים שמופיעים בחומר בלי הסבר. לכל אחד הסבר קצר, ואיור כשהמבנה עוזר להבין. בפרקים ובדף הסיכום, ריחוף או נגיעה במילה עם קו מנוקד מציגים את ההסבר, ולחיצה פותחת את העמוד הזה.</p><div class="toc">{toc}</div></header>
+    page("glossary.html", "מושגי יסוד – ביולוגיה של התא", "הסבר קצר ואיור למושגים שמופיעים בחומר", f'''<header class="part-head"><div class="d">מילים לא מוכרות</div><h1>מושגי יסוד</h1><p>{len(T)} מושגים מהחומר. לכל אחד הסבר קצר, ואיור כשהמבנה עוזר להבין. בפרקים ובדף הסיכום, ריחוף או נגיעה במילה עם קו מנוקד מציגים את ההסבר, ולחיצה פותחת את העמוד הזה.</p><div class="toc">{toc}</div></header>
 <main class="page"><div class="gwrap"><div class="gfind"><label for="gq">חיפוש מושג</label><input id="gq" type="search" autocomplete="off" placeholder="למשל: פוספט"><span id="gn" aria-live="polite"></span></div>
 <div class="gleg"><b>צבעי האטומים:</b>{leg}</div>
 {"".join(out)}
