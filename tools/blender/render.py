@@ -1,7 +1,7 @@
 """blender -b --factory-startup -P tools/blender/render.py -- OUTDIR [ch01-1 ch02 ...]   renders figures (all when none is named) as PNG with alpha"""
 import bpy, sys, os, time, traceback
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); sys.dont_write_bytecode = True
-import kit, scenes
+import kit, scenes, terms
 pr = None
 av = sys.argv[sys.argv.index("--") + 1:]; out, want = av[0], av[1:]
 for n, (w, h, f) in kit.FIGS.items():

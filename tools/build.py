@@ -15,6 +15,7 @@ Exam file:      id/title/kind/intro lines, @MC blocks, @OPEN  "% topic", stem, "
   [[mem:x,y,w]]                    horizontal lipid bilayer, 30 high
 """
 import glob, hashlib, html, io, math, os, random, re, sys
+import glossary
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
@@ -222,6 +223,7 @@ DEFS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 <path d="M3.6 6V14M6.4 6V14M3.6 24V16M6.4 24V16" stroke="#c9973a" stroke-width="1.3"/><circle cx="5" cy="5" r="4" fill="#d9663f"/><circle cx="5" cy="25" r="4" fill="#d9663f"/></pattern></defs></svg>'''
 def page(fn, title, desc, body, part="", scripts=("site.js",), nav=""):
     links = "".join(f'<a class="pill{" on" if c[0]==nav else ""}" data-part="{c[0]}" href="{c[0]}.html">{c[2]}</a>' for c in CH)
+    body = glossary.link(body, fn)
     s = f'''<!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -236,17 +238,18 @@ def page(fn, title, desc, body, part="", scripts=("site.js",), nav=""):
 <link rel="stylesheet" href="exam.css">
 <link rel="stylesheet" href="bio.css">
 <link rel="stylesheet" href="notes.css">
+<link rel="stylesheet" href="glossary.css">
 <script data-goatcounter="https://zivgabel.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body{f' data-part="{part}"' if part else ''}>
 {DEFS}
 <nav class="topbar" aria-label="ניווט"><div class="in">
 <a class="pill go" href="index.html">דף הבית</a>{links}
-<a class="pill" data-part="sum" href="summary.html">דף סיכום</a><a class="pill" data-part="exam" href="exams.html">מבחנים</a>
+<a class="pill" data-part="sum" href="summary.html">דף סיכום</a><a class="pill{" on" if nav=="gloss" else ""}" data-part="gloss" href="glossary.html">מושגי יסוד</a><a class="pill" data-part="exam" href="exams.html">מבחנים</a>
 <button class="pill btn" id="themeBtn" type="button">מצב תצוגה</button>
 </div></nav>
 {body}
-{"".join(f'<script src="{x}"></script>' for x in (*scripts, "notes.js"))}
+{"".join(f'<script src="{x}"></script>' for x in (*scripts, *(() if fn.startswith("exam") else ("glossary-data.js", "glossary.js")), "notes.js"))}
 </body>
 </html>'''
     if "[[" in s: errors.append(f"{fn}: unexpanded macro")
@@ -330,6 +333,7 @@ def exam(d):
     stats["exam-" + eid] = (len(d["mc"]), len(d["open"]))
 
 if __name__ == "__main__":
+    glossary.load(src("glossary.txt"), errors)
     for i in range(len(CH)): chapter(i)
     ex = [load_exam(p) for p in sorted(glob.glob(os.path.join(ROOT, "exams", "*.txt")), key=lambda p: ("sample" not in p, p))]
     for d in ex: exam(d)
@@ -343,6 +347,7 @@ if __name__ == "__main__":
     if os.path.exists(src("index.html")):
         cs = "".join(f'<section class="day" data-part="{c[0]}"><div class="d">{c[1]}</div><h2>{c[3]}</h2><p>{iso(c[4])}</p><div class="btns"><a class="main" href="{c[0]}.html">לפרק</a><a href="{c[0]}.html#practice">תרגול</a></div></section>' for c in CH)
         page("index.html", "ביולוגיה של התא – הכנה למבחן", "חומר מוסבר, תרגול ומבחנים", iso(read(src("index.html"))).replace("{{chapters}}", cs))
+    glossary.build(page, lines, inl, iso, fig, CH, DOCS)
     for k, v in stats.items(): print(k, v)
     for e in errors: print("ERROR", e)
     sys.exit(bool(errors))

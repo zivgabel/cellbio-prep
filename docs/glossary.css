@@ -1,0 +1,32 @@
+/* glossary: links to terms, hover preview, and the glossary page itself */
+:root{--cgloss:#0b6e5f} :root[data-theme="dark"]{--cgloss:#6fd3c0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cgloss:#6fd3c0}}
+[data-part="gloss"]{--accent:var(--cgloss);--accent-soft:color-mix(in srgb,var(--accent) 13%,var(--card))}
+.gl{color:inherit;cursor:pointer;-webkit-user-drag:none;-webkit-touch-callout:none;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-decoration-color:var(--ink-3);text-underline-offset:4px}
+a.gl:hover,.gl.on{text-decoration-line:underline;text-decoration-style:solid;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+button .gl,summary .gl{cursor:inherit}
+@media (hover:none){button .gl,summary .gl{text-decoration-line:none}} /* no preview there on touch */
+svg a.gl{text-decoration:none} svg a.gl:hover text,svg a.gl:hover{text-decoration:underline}
+#gl-pop{position:absolute;z-index:75;width:min(21rem,calc(100vw - 24px));background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 0 0 1px var(--rule),0 10px 34px rgba(0,0,0,.26);padding:12px 14px;font-size:.98rem;line-height:1.55}
+#gl-pop[hidden]{display:none}
+#gl-pop h4{margin:0;font-size:1.1rem;border:0;padding:0} #gl-pop .en{color:var(--ink-3);font-size:.85rem;display:block;text-align:right}
+#gl-pop p{margin:.4em 0 0} #gl-pop svg{direction:ltr;display:block;width:100%;height:auto;margin:6px 0 2px}
+#gl-pop .go{display:inline-block;margin-top:.6em;font-weight:700;color:var(--cgloss)}
+.r3 text.at{fill:#fff;stroke:none;font-weight:800} .r3 text.at.d{fill:#2a2f38}
+/* page */
+.gwrap{max-width:var(--wide);margin-inline:auto}
+.gfind{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:700}
+.gfind input{flex:1 1 14rem;max-width:24rem;font:inherit;padding:8px 14px;border-radius:99px;border:2px solid var(--accent);background:var(--card);color:var(--ink)}
+.gfind span{color:var(--ink-2);font-weight:500}
+.gleg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:.92rem} .gleg span{display:inline-flex;align-items:center;gap:6px} .gleg i{width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 1px var(--ink-3)}
+.gsec h2{margin:1.8em 0 .6em;font-family:var(--serif)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:16px}
+.gcard{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;scroll-margin-top:4.5rem;min-width:0}
+.gcard:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.gcard h3{margin:0;font-size:1.22rem;border:0;padding:0;display:block} .gcard .en{display:block;font-family:var(--sans);font-weight:500;font-size:.88rem;color:var(--ink-3);text-align:right}
+.gcard figure{margin:8px 0 4px;padding:0;border:0;background:none} .gcard figure svg{width:100%;height:auto;display:block} .gcard figcaption{font-size:.86rem;line-height:1.5;margin-top:4px;color:var(--ink-2)}
+.gcard p{margin:.55em 0 0;line-height:1.6} .gcard .more{color:var(--ink-2);font-size:.98rem}
+.gx{margin-top:.7em;font-size:.88rem;display:flex;flex-wrap:wrap;gap:4px 10px} .gx.w a{color:var(--accent)}
+.gcard[hidden],.gsec[hidden]{display:none}
+@media print{.gl{text-decoration:none}#gl-pop,.gfind{display:none!important}.gcard{break-inside:avoid}}
+.gcard bdi.li,#gl-pop bdi.li{white-space:nowrap}
