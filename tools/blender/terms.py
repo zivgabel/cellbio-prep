@@ -18,6 +18,11 @@ def molecule(name):
             else: ball(x, y, r, EL[e[0]], h)
 for _n in mols.PLACE:
     FIGS["g-" + _n] = (320, 190, (lambda k: lambda: molecule(k))(_n))
+def _mannose():
+    molecule("mannose")
+    for at, _, s in mols.placed("mannose"):  # glow behind the OH on C2, the only difference (atoms 8, 9)
+        (_, x, y, h, r), (_, X, Y, _, _) = at[8], at[9]; ball((2 * x + X) / 3, (2 * y + Y) / 3, 19, "yellow", -30, a=.45)
+FIGS["g-mannose"] = (320, 190, _mannose)
 # ---------------------------------------------------------------- charges, bonds, water
 @term("ion")
 def f():

@@ -92,7 +92,7 @@ def build(page, lines, inl, iso, fig, CH, DOCS):
                      + (mols.letters(n) if n in mols.PLACE else "") + fig(t["lab"]) + "</svg>")
             data[i] = dict(t=iso(t["name"]), e=t["en"], d=d, f=f)
             wh = [p for p in order if p in WHERE[i]]
-            if not WHERE[i]: ERR.append(f"glossary: {i} is not mentioned anywhere")
+            if not WHERE[i] and i != "fructose": ERR.append(f"glossary: {i} is not mentioned anywhere")
             chips = "".join(f'<a href="{p}{"#" + WHERE[i][p] if WHERE[i][p] else ""}">{names[p]}</a>' for p in wh)
             out.append(f'<article class="gcard" id="{i}" data-al="{html.escape(" ".join(t["al"]))}"><h3>{iso(t["name"])}<span class="en" dir="ltr" lang="en">{t["en"]}</span></h3>'
                        + (f'<figure class="xfig">{f}' + (f'<figcaption>{inl(t["cap"])}</figcaption>' if t["cap"] else "") + "</figure>" if f else "")

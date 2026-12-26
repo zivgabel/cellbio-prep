@@ -56,6 +56,11 @@ def make():
     m.on(a, "H", 90, .75); m.on(c, "H", -90, .75)
     m = new("glucose"); q = m.ring(["O", "C", "C", "C", "C", "C"], [hexa(0, 0, 60)[k] for k in (0, 5, 4, 3, 2, 1)])  # O5 C1 C2 C3 C4 C5, clockwise
     m.oh(q[1], 0, 60); m.oh(q[2], -60, 60); m.oh(q[3], -120, -60); m.oh(q[4], 180, -60); c6 = m.on(q[5], "C", 120); m.oh(c6, 180, -60)
+    m = new("fructose"); q = m.ring(["O", "C", "C", "C", "C"], [(.85 * math.cos(math.radians(t)), .85 * math.sin(math.radians(t))) for t in (90, 18, -54, -126, 162)])  # O5 C2 C3 C4 C5, clockwise
+    c1 = m.on(q[1], "C", 62); m.oh(c1, 0, 60); m.oh(q[1], -20, -60); m.oh(q[2], -65, 60); m.oh(q[3], -115, -60); c6 = m.on(q[4], "C", 118); m.oh(c6, 180, -60)
+    for k, up in (("glucose_side", 0), ("mannose_side", 1)):  # ring seen from the side (Haworth): up / down is real; the two differ only at C2
+        m = new(k); q = m.ring(["O", "C", "C", "C", "C", "C"], [(.35, .95, -.3), (2.1, 0), (1.05, -.95, .3), (-.55, -.95, .3), (-1.95, 0), (-1.05, .95, -.3)])
+        m.oh(q[1], -90, 60); m.oh(q[2], 90 if up else -90, 75 if up else -60); m.oh(q[3], 90, 75); m.oh(q[4], -90, 60); c6 = m.on(q[5], "C", 90); m.oh(c6, 180, -60)
     for k, dx in ((True, 0), (False, 0)):
         m = new("deoxyribose" if k else "ribose"); c = sugar5(m, (0, 0), k); m.oh(c, 30, 40)
     for k, args in (("nucleotide", (1, True)), ("atp", (3, False))): D[k] = nuc(*args)
@@ -91,7 +96,7 @@ M = make()
 PLACE = {k: [(k, 160, y, s)] for k, y, s in (("phosphate", 95, 46), ("sulfate", 95, 46), ("hydroxyl", 95, 62), ("carboxyl", 92, 52), ("amino", 95, 56), ("methyl", 95, 56), ("glycerol", 95, 41),
          ("glucose", 92, 32), ("nucleotide", 90, 25), ("atp", 88, 24), ("urea", 92, 44), ("steroid", 88, 34), ("acetylcoa", 92, 48), ("pyruvate", 84, 46), ("aminoacid", 88, 42))}
 PLACE.update(covalent=[("water", 160, 88, 66)], doublebond=[("ethane", 82, 85, 36), ("ethene", 240, 85, 40)], pentoses=[("ribose", 80, 84, 27), ("deoxyribose", 238, 84, 27)],
-             bases=[("adenine", 95, 88, 33), ("cytosine", 246, 88, 33)], oils=[("benzene", 80, 85, 33), ("butane", 232, 85, 34)])
+             fructose=[("glucose", 80, 84, 25), ("fructose", 240, 84, 25)], mannose=[("glucose_side", 80, 86, 28), ("mannose_side", 240, 72.7, 28)], bases=[("adenine", 95, 88, 33), ("cytosine", 246, 88, 33)], oils=[("benzene", 80, 85, 33), ("butane", 232, 85, 34)])
 RAD = {"H": .27, "P": .43, "S": .43, "R": .55, "X": .5}
 def placed(name):
     """[(atoms [(el, x, y, h, r)], bonds, scale)] in picture pixels, y down"""
