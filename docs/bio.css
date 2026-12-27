@@ -1,8 +1,8 @@
 /* cell-biology additions on top of site.css / exam.css */
-:root{--c01:#5b3fa0;--c02:#b3530b;--c03:#1f5fae;--c04:#a2365d;--c05:#4d6b12;--c06:#0d6b74;--c07:#3b4fb8;--c08:#9a3aa0;--c09:#8a5a00;--c10:#2f6b3a;--c12:#a8322a;--c13:#6a4a1f;--csum:#444b57;
+:root{--c01:#5b3fa0;--c02:#b3530b;--c03:#1f5fae;--c04:#a2365d;--c05:#4d6b12;--c06:#0d6b74;--c07:#3b4fb8;--c08:#9a3aa0;--c09:#8a5a00;--c10:#2f6b3a;--c12:#a8322a;--c13:#6a4a1f;--csum:#444b57;--cmem:#b0247a;
   --blue:#3f7fc4;--green:#4c9a5b;--orange:#e08a2e;--red:#cf4a45;--purple:#8a63b8;--yellow:#e3bd2f;--grey:#9aa0a8;--teal:#2f9a9e;--on:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c01:#b8a1f2;--c02:#f0a35a;--c03:#8ab8f5;--c04:#f19bbb;--c05:#b7d36b;--c06:#5cc6c9;--c07:#a5b3ff;--c08:#e6a2ea;--c09:#e5bd5c;--c10:#8fd39b;--c12:#ff9a8f;--c13:#dcb67f;--csum:#c3c8d0}}
-:root[data-theme="dark"]{--c01:#b8a1f2;--c02:#f0a35a;--c03:#8ab8f5;--c04:#f19bbb;--c05:#b7d36b;--c06:#5cc6c9;--c07:#a5b3ff;--c08:#e6a2ea;--c09:#e5bd5c;--c10:#8fd39b;--c12:#ff9a8f;--c13:#dcb67f;--csum:#c3c8d0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c01:#b8a1f2;--c02:#f0a35a;--c03:#8ab8f5;--c04:#f19bbb;--c05:#b7d36b;--c06:#5cc6c9;--c07:#a5b3ff;--c08:#e6a2ea;--c09:#e5bd5c;--c10:#8fd39b;--c12:#ff9a8f;--c13:#dcb67f;--csum:#c3c8d0;--cmem:#ff9ed2}}
+:root[data-theme="dark"]{--c01:#b8a1f2;--c02:#f0a35a;--c03:#8ab8f5;--c04:#f19bbb;--c05:#b7d36b;--c06:#5cc6c9;--c07:#a5b3ff;--c08:#e6a2ea;--c09:#e5bd5c;--c10:#8fd39b;--c12:#ff9a8f;--c13:#dcb67f;--csum:#c3c8d0;--cmem:#ff9ed2}
 [data-part="ch01"]{--accent:var(--c01)}
 [data-part="ch02"]{--accent:var(--c02)}
 [data-part="ch03"]{--accent:var(--c03)}
@@ -16,7 +16,8 @@
 [data-part="ch12"]{--accent:var(--c12)}
 [data-part="ch13"]{--accent:var(--c13)}
 [data-part="sum"]{--accent:var(--csum)}
-[data-part^="ch"],[data-part="sum"]{--accent-soft:color-mix(in srgb,var(--accent) 13%,var(--card))}
+[data-part="mem"]{--accent:var(--cmem)}
+[data-part^="ch"],[data-part="sum"],[data-part="mem"]{--accent-soft:color-mix(in srgb,var(--accent) 13%,var(--card))}
 .pill[data-part]{border-color:var(--accent);color:var(--accent)}
 .pill.on{background:var(--accent);color:var(--card)}
 .part-head{margin-top:12px;border-top:0}

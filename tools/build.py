@@ -239,19 +239,19 @@ def page(fn, title, desc, body, part="", scripts=("site.js",), nav=""):
 <link rel="stylesheet" href="exam.css">
 <link rel="stylesheet" href="bio.css">
 <link rel="stylesheet" href="notes.css">
-<link rel="stylesheet" href="glossary.css">
+<link rel="stylesheet" href="glossary.css">{'<link rel="stylesheet" href="memory.css">' if fn == "memory.html" else ""}
 <script data-goatcounter="https://zivgabel.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body{f' data-part="{part}"' if part else ''}>
 {DEFS}
 <nav class="topbar" aria-label="ניווט"><div class="in">
 <a class="pill go" href="index.html">דף הבית</a>{links}
-<a class="pill" data-part="sum" href="summary.html">דף סיכום</a><a class="pill{" on" if nav=="gloss" else ""}" data-part="gloss" href="glossary.html">מושגי יסוד</a><a class="pill" data-part="exam" href="exams.html">מבחנים</a>
+<a class="pill" data-part="sum" href="summary.html">דף סיכום</a><a class="pill{" on" if nav=="gloss" else ""}" data-part="gloss" href="glossary.html">מושגי יסוד</a><a class="pill{" on" if nav=="mem" else ""}" data-part="mem" href="memory.html">משחקי זיכרון</a><a class="pill" data-part="exam" href="exams.html">מבחנים</a>
 <button class="pill btn" id="themeBtn" type="button">מצב תצוגה</button>
 </div></nav>
 {body}
 {LICENSE}
-{"".join(f'<script src="{x}"></script>' for x in (*scripts, *(() if fn.startswith("exam") else ("glossary-data.js", "glossary.js")), "notes.js"))}
+{"".join(f'<script src="{x}"></script>' for x in (*scripts, *(() if fn.startswith("exam") or nav == "mem" else ("glossary-data.js", "glossary.js")), *(() if nav == "mem" else ("notes.js",))))}
 </body>
 </html>'''
     if "[[" in s: errors.append(f"{fn}: unexpanded macro")
@@ -309,6 +309,36 @@ def chapter(i):
 <footer>נבנה מתוך המצגות ודפי החזרה של הקורס. אם משהו נראה לא נכון, כדאי לבדוק מול המצגת.</footer>''', cid, nav=cid)
     stats[cid] = f"{len(secs)} topics, {nchk} checks, {len(pr)} practice, {nrv} review, {main.count('<svg')} figures"
 
+def memory():
+    """memory.html + memory-data.js from src/memory.txt:  "## id | name | blurb" deck, "term | fact | hook" pair,
+    "@sort title" + "= bucket : item ; item", "@order title" + "# step" """
+    names = {c[0]: (c[1], c[2]) for c in CH}; decks, cur, g = [], None, None
+    for n, l in enumerate(read(src("memory.txt")).split("\n"), 1):
+        l = l.strip()
+        if not l: g = None; continue
+        def bad(m): errors.append(f"memory.txt:{n}: {m}: {l}")
+        if l.startswith("## "):
+            x = l[3:].split(" | "); i = x[0]; sub, name = names[i] if i in names else (x[2], x[1])
+            cur = dict(id=i, name=name, sub=sub, pairs=[], sort=[], order=[]); decks.append(cur); g = None
+        elif l.startswith("@sort "): g = dict(t=l[6:], b=[], i=[]); cur["sort"].append(g)
+        elif l.startswith("@order "): g = dict(t=l[7:], s=[]); cur["order"].append(g)
+        elif l.startswith("= "):
+            b, it = l[2:].split(" : "); g["b"].append(inl(b)); g["i"] += [[inl(x.strip()), len(g["b"]) - 1] for x in it.split(" ; ")]
+        elif l.startswith("# "): g["s"].append(inl(l[2:]))
+        else:
+            x = l.split(" | ")
+            if len(x) not in (2, 3): bad("needs term | fact | hook"); continue
+            if len(x[0]) > 34 or len(x[1]) > 46: bad("too long for a card")
+            if any(x[0] == p[3] or inl(x[1]) == p[1] for p in cur["pairs"]): bad("repeated in the deck")
+            cur["pairs"].append([inl(x[0]), inl(x[1]), inl(x[2]) if len(x) > 2 else "", x[0]])
+    for d in decks:
+        for s in d["sort"]:
+            if len({i[0] for i in s["i"]}) < len(s["i"]): errors.append("memory: repeated item in " + s["t"])
+    import json
+    io.open(os.path.join(DOCS, "memory-data.js"), "w", encoding="utf-8", newline="\n").write("window.MEMORY=" + json.dumps(decks, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    print("memory", {d["id"]: len(d["pairs"]) for d in decks}, sum(len(d["pairs"]) for d in decks), "pairs", sum(len(d["sort"]) for d in decks), "sorts", sum(len(d["order"]) for d in decks), "orders")
+    page("memory.html", "משחקי זיכרון – ביולוגיה של התא", "משחקים לשינון החומר למבחן", read(src("memory.html")), "mem", ("site.js", "memory-data.js", "memory.js"), nav="mem")
+
 def load_exam(p):
     t = read(p); hd, _, t = t.partition("\n@MC\n"); m, _, op = t.partition("\n@OPEN\n")
     d = dict(l.split(": ", 1) for l in hd.strip().split("\n")); d["mc"] = questions(m, d["id"], d["id"] != "sample"); d["open"] = []
@@ -349,6 +379,7 @@ if __name__ == "__main__":
     if os.path.exists(src("index.html")):
         cs = "".join(f'<section class="day" data-part="{c[0]}"><div class="d">{c[1]}</div><h2>{c[3]}</h2><p>{iso(c[4])}</p><div class="btns"><a class="main" href="{c[0]}.html">לפרק</a><a href="{c[0]}.html#practice">תרגול</a></div></section>' for c in CH)
         page("index.html", "ביולוגיה של התא – הכנה למבחן", "חומר מוסבר, תרגול ומבחנים", iso(read(src("index.html"))).replace("{{chapters}}", cs))
+    memory()
     glossary.build(page, lines, inl, iso, fig, CH, DOCS)
     for k, v in stats.items(): print(k, v)
     for e in errors: print("ERROR", e)
