@@ -1,0 +1,145 @@
+// "chNN section" line, then: youtube id or url | he/hesub/en/none | m:ss or - | who made it | what it shows
+ch01 life
+ueKuxvUAjLc | he | - | מכון דוידסון | העולם התאי: מה יש בתוך תא
+WZdaVrsh7WQ | he | - | מכון דוידסון | מסע אל תוך התא
+8FqlTslU22s | hesub | 6:48 | Amoeba Sisters | וירוסים, ולמה הם לא נחשבים חיים
+ch01 prok
+keAi-_CssmI | he | 6:49 | קהאן אקדמי | תאים פרוקריוטיים ואוקריוטיים
+Pxujitlv8wc | en | 5:28 | Amoeba Sisters | פרוקריוט מול אוקריוט, בציורים
+ch01 water
+3jwAGWky98c | en | - | Amoeba Sisters | תכונות המים וקשרי המימן
+ch01 lipids
+https://www.khanacademy.org/v/molecular-structure-of-triglycerides-fats | en | - | Khan Academy | המבנה של טריגליצריד, שלב אחרי שלב
+https://www.khanacademy.org/v/saturated-fats-unsaturated-fats-and-trans-fats | en | - | Khan Academy | שומן רווי, בלתי רווי ושומן טרנס
+ch02 plip
+HNgfmlXHlow | he | - | מכון דוידסון | ממברנות ודופן התא
+ch02 bilayer
+qBCVVszQQNs | en | - | Amoeba Sisters | מה יש בתוך ממברנת התא
+ch02 fluid
+twhqVIokAQc | en | 5:29 | Khan Academy | התנועה בממברנה והנוזליות שלה
+ch02 aa
+V-YFqSM9sSs | he | 3:59 | מכון דוידסון | חלבונים: ממה הם בנויים ומה הם עושים
+BbZB-WBVFSk | en | - | Khan Academy | המבנה של חומצת אמינו
+pmQuNRHJMw4 | en | - | Khan Academy | קשר פפטידי: איך הוא נוצר ואיך הוא נחתך
+ch02 levels
+O5gN-IK6uKs | en | - | Khan Academy | ארבע רמות המבנה של חלבון
+ch02 mprot
+cP8iQu57dQo | en | 8:46 | Khan Academy | מודל הפסיפס הנוזלי
+ch03 perm
+Ptmlvtei8hw | hesub | 7:50 | Amoeba Sisters | מעבר דרך הממברנה: סקירה של כל הסוגים
+ch03 types
+n3lMl5a77Qo | he | 50:30 | משרד החינוך | שיעור מלא: קרום התא ומעבר חומרים (לתיכון)
+ch03 chan
+8HlVy__J8XA | en | 6:34 | Khan Academy | דיפוזיה מזורזת: תעלות ונשאים
+ch03 fac
+-aGYytZ7K7M | en | 7:12 | Khan Academy | uniporter, ‏symporter ו-antiporter
+ch03 pump
+7NY6XdPBhxo | en | 7:01 | Amoeba Sisters | משאבת הנתרן-אשלגן, שלב אחרי שלב
+ch03 sec
+YZsJ-8TenYw | he | - | מכון דוידסון | מפלי ריכוזים כמקור אנרגיה
+ch04 nuc
+82VQm6MqVaE | he | - | מכון דוידסון | DNA ו-RNA: המבנה של שניהם
+ch04 helix
+7Hk9jct2ozY | none | 7:19 | WEHI, מכון מחקר באוסטרליה | הדמיה תלת-ממדית של DNA בתוך התא
+ch04 pack
+POAFVHv7QPI | he | - | מכון דוידסון | כרומוזומים
+ch04 repl
+Qqe4thU-os8 | en | - | Amoeba Sisters | שכפול ה-DNA והאנזימים שמבצעים אותו
+ch04 rna
+JQByjprj_mA | en | - | Amoeba Sisters | DNA מול RNA
+ch05 central
+oefAI2x2CQM | en | - | Amoeba Sisters | מ-DNA לחלבון: שעתוק ותרגום
+ch05 strands
+0pmAU0E-H-U | he | - | מכון דוידסון | תהליך השעתוק
+ch05 prom
+WsofH466lqk | en | 2:51 | אוניברסיטת נורת׳ דקוטה סטייט (NDSU) | שעתוק: מהפרומוטור ועד ל-RNA
+ch05 steps
+DA2t5N72mgw | en | 1:23 | WEHI, מכון מחקר באוסטרליה | שעתוק של גן, בהדמיה תלת-ממדית
+ch05 proc
+8JKHaXkMEVc | he | - | מכון דוידסון | עיבוד ה-mRNA
+YjWuVrzvZYA | en | 2:32 | אוניברסיטת נורת׳ דקוטה סטייט (NDSU) | CAP, זנב poly A ושחבור
+FVuAwBGw_pQ | en | 2:56 | אוניברסיטת נורת׳ דקוטה סטייט (NDSU) | השחבור מקרוב
+ch06 trna
+NomGIAYZaYM | he | - | מכון דוידסון | תרגום RNA לחלבון
+ch06 steps
+5bLEDd-PSTQ | en | - | אוניברסיטת נורת׳ דקוטה סטייט (NDSU) | התרגום: התחלה, התארכות וסיום
+80kxa1zApUM | en | - | Ninja Nerd | הרצאה מפורטת על התרגום, על הלוח
+ch06 frame
+vl6Vlf2thvI | en | - | Amoeba Sisters | סוגי המוטציות ומה הן עושות לחלבון
+ch06 fold
+dNHtdiVjQbM | en | - | Khan Academy | קיפול של חלבון ומה הורס אותו
+ch06 prot
+dMiEfYV_Bwk | he | - | מכון דוידסון | הפרוטאוזום והיוביקוויטין
+jbc1QCu9hFg | none | 1:12 | הטכניון | הדמיה של מערכת היוביקוויטין, מפרס נובל 2004
+ch07 signal
+Qfw0C0Ac-Tk | en | - | MIT | הרצאה מלאה: איך חלבון מגיע ליעד שלו
+ch07 nucleus
+t5DvF5OVr1Y | en | - | Ninja Nerd | כל חלקי התא, כולל הגרעין. הרצאה ארוכה
+ch07 npc
+RzWM09nimOk | en | 7:55 | JJ Medicine | אימפורטין, אקספורטין ומחזור ה-Ran
+ch07 ser
+6UqtgH_Zy1Y | hesub | 11:40 | Khan Academy | ה-ER והגולג'י
+ch07 rer
+rvfvRgk0MfA | en | 3:28 | אוניברסיטת נורת׳ דקוטה סטייט (NDSU) | המסלול של חלבון: מה-ER והלאה
+ch08 golgi
+5Ri9s1A9LrM | he | 3:26 | מכון דוידסון | תנועת החלבונים בתא והגולג'י
+ch08 work
+u38LjCOvDZU | en | 3:51 | אוניברסיטת נורת׳ דקוטה סטייט (NDSU) | העיבוד של חלבונים בגולג'י
+ch08 exo
+MrHULUxAsGg | en | 3:27 | אוניברסיטת נורת׳ דקוטה סטייט (NDSU) | הפרשה קבועה
+guqCEa7Y4RA | en | 3:25 | אוניברסיטת נורת׳ דקוטה סטייט (NDSU) | הפרשה מבוקרת
+ch09 lys
+QtGMAgxv72Y | en | - | Ninja Nerd | הליזוזום: מבנה ותפקיד
+ch09 m6p
+frjpKy93iY0 | en | 4:38 | Hussain Biology | איך M6P מביא אנזימים לליזוזום
+ch09 auto
+Gc9gx33GvF0 | en | 8:27 | מעבדת Reggiori, חוקרי אוטופאגיה | שלבי האוטופאגיה, באנימציה
+ch09 ldl
+J64XaG5Qk0w | en | - | Brown ו-Goldstein, חתני פרס נובל | הסיפור של הרצפטור ל-LDL, מפי מי שגילו אותו
+ch09 coats
+xvjUgTKlKyU | en | 35:01 | Randy Schekman, חתן פרס נובל | הרצאה: איך התא אורז חלבונים ושולח אותם
+ABGlD1vQG3s | none | 2:42 | Ribosome Studio | איך נוצרת שלפוחית COPII
+ch10 three
+ASyOnoalwNQ | he | 4:49 | מכון דוידסון | שלד התא
+bUR9xX2i4rw | he | - | קהאן אקדמי | ציטוסקלטון: שלושת סוגי הסיבים
+ch10 actin
+FIT0fdt6c3Y | en | 28:53 | Julie Theriot, אוניברסיטת סטנפורד | הרצאה: אקטין, ואיך תאים זוחלים
+ch10 mt
+ZL3_BwrB6AM | none | - | מעבדת Yamada, אוניברסיטת קליפורניה | מיקרוטובולי גדלים בתא חי, במיקרוסקופ
+ch10 motor
+mBo_o0iO68U | en | 3:39 | Ron Vale, אוניברסיטת קליפורניה בסן פרנסיסקו | איך קינסין הולך על המיקרוטובול
+9RUHJhskW00 | en | 35:25 | Ron Vale, אוניברסיטת קליפורניה בסן פרנסיסקו | הרצאה מלאה על חלבוני התנועה
+ch10 cilia
+BVuq6lO8kUM | en | - | iBiology | איך התגלה הדיניין, החלבון שמניע ריסים
+ch10 inter
+pyEVmWLOePw | en | 3:26 | Khan Academy | סיבי אקטין וסיבי ביניים
+ch12 struct
+RrS2uROUjK4 | none | - | XVIVO, לאוניברסיטת הרווארד | בתוך המיטוכונדריה, הדמיה תלת-ממדית
+FGnS-Xk0ZqU | en | 5:24 | Amoeba Sisters | תאוריית האנדוסימביוזה
+ch12 import
+LfDYGanMi6Q | en | 3:23 | אוניברסיטת נורת׳ דקוטה סטייט (NDSU) | כניסת חלבונים למיטוכונדריה
+ch12 atp
+kmd1Szcedd0 | he | 14:19 | קהאן אקדמי | מבוא לנשימה תאית. סך ה-ATP שם שונה מהקורס (30)
+ArmlWtDnuys | en | - | Khan Academy | שלבי הגליקוליזה
+ch12 krebs
+juM2ROSLWfw | hesub | 17:47 | Khan Academy | מעגל קרבס. אם סופרים שם ATP, המספרים שונים מהקורס
+ch12 etc
+wDj47ktJ2AM | he | - | מכון דוידסון | שרשרת מעבר האלקטרונים
+xbJ0nbzt5Kw | en | - | אוניברסיטת נורת׳ דקוטה סטייט (NDSU) | שרשרת האלקטרונים, באנימציה
+ch12 fpart
+kXpzp4RDGJI | en | 4:58 | אוניברסיטת הרווארד | ATP סינתאז (חלקיק F) בפעולה
+ch12 count
+9zoS5WGsmpc | en | - | Khan Academy | סקירה של הנשימה התאית. סך ה-ATP שם שונה מהקורס
+ch13 phases
+wzDBU9PHMI4 | he | 3:30 | פרופ' מיכאל ברנדייס | מחזור התא
+QVCjdNxJreE | en | 9:19 | Amoeba Sisters | מחזור התא, ומה קורה בסרטן
+ch13 check
+542CMooowNY | en | - | Khan Academy | הבקרה על מחזור התא: ציקלין ו-CDK
+ch13 srep
+26oOZPsJHRA | en | 7:33 | ד"ר Derek McLachlin | תחילת השכפול באוקריוטים
+ch13 damage
+HmrobDrD8xI | en | - | Rethink Biology | נזק ל-DNA: איך p53 ו-p21 עוצרים את התא
+ch13 death
+Od3pUsVdMhQ | he | 4:39 | מכון דוידסון | אפופטוזיס
+ch13 casp
+DR80Huxp4y8 | none | 4:38 | WEHI, מכון מחקר באוסטרליה | אפופטוזיס ברמת המולקולות, הדמיה תלת-ממדית

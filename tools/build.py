@@ -246,7 +246,7 @@ def page(fn, title, desc, body, part="", scripts=("site.js",), nav=""):
 {DEFS}
 <nav class="topbar" aria-label="ניווט"><div class="in">
 <a class="pill go" href="index.html">דף הבית</a>{links}
-<a class="pill" data-part="sum" href="summary.html">דף סיכום</a><a class="pill{" on" if nav=="gloss" else ""}" data-part="gloss" href="glossary.html">מושגי יסוד</a><a class="pill{" on" if nav=="mem" else ""}" data-part="mem" href="memory.html">משחקי זיכרון</a><a class="pill" data-part="exam" href="exams.html">מבחנים</a>
+<a class="pill" data-part="sum" href="summary.html">דף סיכום</a><a class="pill{" on" if nav=="gloss" else ""}" data-part="gloss" href="glossary.html">מושגי יסוד</a><a class="pill{" on" if nav=="mem" else ""}" data-part="mem" href="memory.html">משחקי זיכרון</a><a class="pill{" on" if nav=="vid" else ""}" data-part="vid" href="videos.html">סרטונים</a><a class="pill" data-part="exam" href="exams.html">מבחנים</a>
 <button class="pill btn" id="themeBtn" type="button">מצב תצוגה</button>
 </div></nav>
 {body}
@@ -270,6 +270,42 @@ def codon_table():
 def read(p): return io.open(p, encoding="utf-8").read().replace("\r", "").replace("{{codons}}", codon_table())
 def src(n): return os.path.join(ROOT, "src", n)
 
+# ------------------------------------------------------------------ videos
+def load_videos():
+    """src/videos.txt: "chNN section" line, then "youtube id or url | he/en/none | m:ss | who made it | what it shows" """
+    out, cur, used = {}, None, set()
+    p = src("videos.txt")
+    for n, l in enumerate(read(p).split("\n") if os.path.exists(p) else [], 1):
+        l = l.strip()
+        if not l or l.startswith("//"): continue
+        x = l.split(" | ")
+        if len(x) == 1:
+            cur = tuple(l.split()); used = set()
+            if len(cur) != 2 or cur in out: errors.append(f"videos.txt:{n}: bad section {l}")
+            out[cur] = []; continue
+        if len(x) != 5 or x[1] not in VLANG or not re.fullmatch(r"\d+:\d\d|-", x[2]): errors.append(f"videos.txt:{n}: {l}"); continue
+        if x[0] in used: errors.append(f"videos.txt:{n}: repeated in the section")
+        used.add(x[0]); url = x[0] if x[0].startswith("https://") else "https://www.youtube.com/watch?v=" + x[0]
+        out[cur].append(dict(url=url, lang=x[1], len=x[2], who=x[3], t=x[4]))
+    return out
+VLANG = {"he": "בעברית", "hesub": "כתוביות בעברית", "en": "באנגלית", "none": "בלי דיבור"}
+def vlist(vs):
+    def mins(t):
+        if t == "-": return ""
+        m, s = map(int, t.split(":")); m = max(1, round(m + s / 60)); return " · דקה" if m == 1 else f" · {m} דקות" if m < 11 else f" · {m} דקה"
+    return '<ul class="vids">' + "".join(f'<li><a href="{v["url"]}" target="_blank" rel="noopener noreferrer">{iso(v["t"])}</a><small><bdi dir="rtl">{v["who"]}</bdi> · {VLANG[v["lang"]]}{mins(v["len"])}</small></li>' for v in vs) + "</ul>"
+def videos_page():
+    out = []
+    for c in CH:
+        vs = [(k[1], v) for k, v in VID.items() if k[0] == c[0]]
+        out.append(f'<section class="topic" data-part="{c[0]}" id="{c[0]}"><h3>{iso(c[3])}</h3>' + "".join(f'<h4><a href="{c[0]}.html#{s}">{iso(SECT[c[0], s])}</a></h4>{vlist(v)}' for s, v in vs) + "</section>")
+    toc = "".join(f'<a href="#{c[0]}">{c[2]}</a>' for c in CH)
+    page("videos.html", "סרטונים – ביולוגיה של התא", "סרטוני הסבר מהרשת לכל נושא", f'<header class="part-head"><div class="d">רואים ומבינים</div><h1>סרטונים</h1><p>סרטוני הסבר מהרשת לכל נושא בקורס. אותם קישורים מופיעים גם בתוך הפרקים.</p><div class="toc">{toc}</div></header>'
+         f'<main class="page"><div class="flow">{VTIP}{"".join(out)}</div></main>', "vid", nav="vid")
+    print("videos", sum(map(len, VID.values())), "links in", len(VID), "topics,", len({v["url"] for x in VID.values() for v in x}), "different")
+VTIP = '''<div class="callout tip"><span class="tag">איך לצפות</span><ul><li>קודם סרטון, ואחריו הנושא בפרק. ככה הטקסט כבר מוכר.</li><li>סרטון באנגלית: ביוטיוב לוחצים על גלגל השיניים, "כתוביות", "תרגום אוטומטי" ובוחרים עברית. ברוב הסרטונים זה עובד.</li><li>הסרטונים כלליים ולא נעשו לקורס הזה. אם מספר או שם שונים מהפרק, למבחן הולכים לפי הפרק והמצגת.</li></ul></div>'''
+VID, SECT = {}, {}
+
 stats = {}
 def chapter(i):
     cid, lec, short, title, blurb = CH[i]
@@ -283,7 +319,9 @@ def chapter(i):
         chk = qa(rest[m.start():]) if m else []; rest = rest[:m.start()] if m else rest
         if not 1 <= len(chk) <= 3: errors.append(f"{cid} {sid}: {len(chk)} check questions")
         nchk += len(chk); secs.append((sid, ttl))
-        body.append(f'<section class="topic" id="{sid}"><h3><span class="n">{n}</span><span>{iso(ttl)}</span></h3>\n{lines(rest)}\n{check_box(chk)}</section>')
+        SECT[cid, sid] = ttl; vs = VID.get((cid, sid))
+        vb = f'<div class="vbox noterm"><span class="tag">▶ סרטונים שמסבירים את זה</span>{vlist(vs)}</div>' if vs else ""
+        body.append(f'<section class="topic" id="{sid}"><h3><span class="n">{n}</span><span>{iso(ttl)}</span></h3>\n{lines(rest)}\n{vb}\n{check_box(chk)}</section>')
     pr = questions(pr, cid, True); rv = qa(rv); tail = ""
     if pr:
         tail += (f'<section class="topic practice" id="practice"><h3><span class="n">✎</span>תרגול</h3><p>{len(pr)} שאלות אמריקאיות בסגנון המבחן. לוחצים על תשובה ורואים מיד אם היא נכונה. אם לא – אפשר לנסות שוב, או לפתוח את הפתרון.</p>'
@@ -366,6 +404,7 @@ def exam(d):
 
 if __name__ == "__main__":
     glossary.load(src("glossary.txt"), errors)
+    VID.update(load_videos())
     for i in range(len(CH)): chapter(i)
     ex = [load_exam(p) for p in sorted(glob.glob(os.path.join(ROOT, "exams", "*.txt")), key=lambda p: ("sample" not in p, p))]
     for d in ex: exam(d)
@@ -380,6 +419,9 @@ if __name__ == "__main__":
         cs = "".join(f'<section class="day" data-part="{c[0]}"><div class="d">{c[1]}</div><h2>{c[3]}</h2><p>{iso(c[4])}</p><div class="btns"><a class="main" href="{c[0]}.html">לפרק</a><a href="{c[0]}.html#practice">תרגול</a></div></section>' for c in CH)
         page("index.html", "ביולוגיה של התא – הכנה למבחן", "חומר מוסבר, תרגול ומבחנים", iso(read(src("index.html"))).replace("{{chapters}}", cs))
     memory()
+    for k in VID:
+        if k not in SECT: errors.append("videos.txt: no section " + " ".join(k))
+    videos_page()
     glossary.build(page, lines, inl, iso, fig, CH, DOCS)
     for k, v in stats.items(): print(k, v)
     for e in errors: print("ERROR", e)

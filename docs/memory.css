@@ -43,3 +43,4 @@
  .mgrid{grid-template-columns:repeat(3,1fr);gap:6px}.mcard{font-size:.86rem;padding:5px 4px;min-height:98px;line-height:1.28}.mplay{padding:11px 9px}}
 @media (prefers-reduced-motion:reduce){.mcard,.mitem{animation:none!important}}
 @media print{.mplay,.mbox,.mreset{display:none}}
+.mfrom{margin:0 0 .6em;color:var(--ink-2);font-size:.95rem}

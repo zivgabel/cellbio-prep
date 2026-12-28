@@ -47,7 +47,7 @@ SKIP_TAG = {"a", "h1", "h2", "h3", "script", "style", "footer", "title"}
 SKIP_CLS = {"f", "seq", "seqline", "codons", "toc", "cta", "tag", "pq-h", "xn", "L", "noterm"}
 def link(h, fn, own=None):
     """wrap the terms in links (new tab), or in plain spans inside buttons and summaries, where a link is not allowed"""
-    if own is None and (fn == "glossary.html" or fn.startswith("exam")): return h  # no hints in the exams
+    if own is None and (fn in ("glossary.html", "videos.html") or fn.startswith("exam")): return h  # no hints in the exams
     out, st, sec = [], [], ""
     for tok in re.split(r"(<[^>]*>)", h):
         if tok.startswith("<"):

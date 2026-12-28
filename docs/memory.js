@@ -33,7 +33,9 @@
   function start(go){
     run++; if(!has(S.mode)) S.mode="pairs"; save();
     const f=document.activeElement, inMenu=f&&f.closest&&f.closest("#mDecks,#mModes"), fid=inMenu&&[inMenu.id,f.dataset.id];
-    menus(); play.textContent=""; ({pairs,cards,sort,order})[S.mode]();
+    menus(); play.textContent="";
+    play.append(el("p","mfrom",isCh(deck())?`קודם קוראים, ואז משחקים: כל מה שנשאל כאן כתוב ב<a href="${S.deck}.html">פרק "${deck().name}"</a>.`:"כאן מעורבבים כל הפרקים. כדאי לשחק אחרי שקראתם את כולם."));
+    ({pairs,cards,sort,order})[S.mode]();
     if(fid){ const b=[...$(fid[0]).children].find(x=>x.dataset.id===fid[1]); if(b) b.focus({preventScroll:true}); }
     if(go) play.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   }
