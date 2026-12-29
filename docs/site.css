@@ -79,6 +79,7 @@ h4{font-size:1.15rem;font-weight:800;margin:1.6em 0 .2em}
 p,li{text-wrap:pretty}
 ul,ol{padding-inline-start:1.3em}
 li+li{margin-top:.3em}
+.nis{display:inline-block;font:700 .7rem/1.5 var(--sans);color:var(--ink-3);border:1px dashed currentColor;border-radius:99px;padding:0 7px;white-space:nowrap;vertical-align:middle}
 .src{font-size:.8rem;color:var(--ink-3);font-weight:600}
 mark{background:linear-gradient(transparent 14%,var(--hl) 14%,var(--hl) 88%,transparent 88%);color:var(--hl-ink);padding-inline:.12em;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .f{font-family:"Segoe UI",Arial,sans-serif;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:600}

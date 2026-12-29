@@ -69,7 +69,9 @@ def iso(h):
     out.append(chunk(h[p:]))
     return "".join(out)
 
+NIS = '<span class="nis" title="תוספת להבנה. לא מופיע במצגות של הקורס">לא במצגת</span>'
 def inl(t):
+    t = t.replace("{+}", NIS)
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     return iso(re.sub(r"==(.+?)==", r"<mark>\1</mark>", t))
 TAGS = {"must": "חובה לזכור", "trap": "מלכודת", "tip": "טיפ", "note": "הערה", "key": "הרעיון", "steps": "", "ex": "דוגמה פתורה"}
