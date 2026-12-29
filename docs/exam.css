@@ -85,3 +85,13 @@ h4.pr-set{margin-top:1.8em}
 .pq-fb.bad{color:var(--trap)}
 @media (max-width:560px){.pq{padding:12px 10px 8px}}
 @media print{.pq{break-inside:avoid;border-color:#bbb}}
+/* ---------- exam-60.html ---------- */
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.fcount{flex:1 0 100%;font-weight:800;color:var(--ink-2)}
+.xbtn[aria-pressed="true"]{background:var(--accent);color:var(--card)}
+.pq[hidden]{display:none}
+.pq .xstem figure{margin:.8em 0}
+@media print{.fbar{display:none}}
+/* picture questions: the whole picture must be visible on a phone, with readable letters */
+@media (max-width:640px){#fifty figure{overflow:visible;padding:6px 2px}#fifty figure::before{display:none}#fifty figure svg{min-width:0}
+#fifty svg text{font-size:22px}#fifty svg text.big{font-size:32px}#fifty svg text.sm,#fifty svg text.xs{font-size:20px}}

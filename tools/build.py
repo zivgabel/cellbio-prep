@@ -377,6 +377,23 @@ def memory():
     print("memory", {d["id"]: len(d["pairs"]) for d in decks}, sum(len(d["pairs"]) for d in decks), "pairs", sum(len(d["sort"]) for d in decks), "sorts", sum(len(d["order"]) for d in decks), "orders")
     page("memory.html", "משחקי זיכרון – ביולוגיה של התא", "משחקים לשינון החומר למבחן", read(src("memory.html")), "mem", ("site.js", "memory-data.js", "memory.js"), nav="mem")
 
+def fifty():
+    """exam-60.html from src/fifty.txt: same blocks as @PRACTICE, but the topic line is "% chNN section | name" """
+    qs = questions(read(src("fifty.txt")), "fifty", True); out = []; nf = 0; last = None; names = {c[0]: c for c in CH}
+    for n, q in enumerate(qs, 1):
+        ref, _, name = q["t"].partition(" | "); ref = tuple(ref.split())
+        if ref not in SECT: errors.append(f"fifty.txt: no section {ref}"); continue
+        if "<svg" in q["q"] or "\n|" in q["q"]: nf += 1
+        q["t"] = name
+        back = f'<p class="xguide">לחזרה: <a href="{ref[0]}.html#{ref[1]}">{names[ref[0]][3]}, {iso(SECT[ref])}</a></p>'
+        out.append(mc(q, n, "q").replace('<div class="xwhy">', back + '<div class="xwhy">', 1))
+    page("exam-60.html", "שאלות ברמת המבחן – ביולוגיה של התא", "שאלות אמריקאיות עם איורים, גרפים ותוצאות ניסוי", f'''<header class="hero xhero"><div class="kicker">ביולוגיה של התא · תרגול</div><h1>{len(qs)} שאלות ברמת המבחן</h1>
+<p class="lede">{nf} מהן עם איור, גרף או טבלה. לוחצים על תשובה ורואים מיד אם היא נכונה. העמוד זוכר איפה עצרתן. השאלות נכתבו לתרגול ואינן שאלות של הקורס.</p>
+<div class="fbar"><span class="fcount" aria-live="polite"></span><button class="xbtn" type="button" data-f="next">לשאלה הבאה שלא נפתרה</button><button class="xbtn ghost" type="button" data-f="wrong" aria-pressed="false">רק שאלות שטעיתי בהן</button><button class="xbtn ghost" type="button" data-f="reset">התחלה מחדש</button></div></header>
+<main class="xwrap" id="fifty">{"".join(out)}</main>''', "exam", ("site.js", "fifty.js"))
+    stats["exam-60"] = f"{len(qs)} questions, {nf} with a figure or a table"
+    return len(qs), nf
+
 def load_exam(p):
     t = read(p); hd, _, t = t.partition("\n@MC\n"); m, _, op = t.partition("\n@OPEN\n")
     d = dict(l.split(": ", 1) for l in hd.strip().split("\n")); d["mc"] = questions(m, d["id"], d["id"] != "sample"); d["open"] = []
@@ -408,7 +425,8 @@ if __name__ == "__main__":
     for i in range(len(CH)): chapter(i)
     ex = [load_exam(p) for p in sorted(glob.glob(os.path.join(ROOT, "exams", "*.txt")), key=lambda p: ("sample" not in p, p))]
     for d in ex: exam(d)
-    cards = "".join(f'<a class="day xcard" href="exam-{d["id"]}.html" data-exam="{d["id"]}"><div class="d">{d["kind"]}</div><h2>{d["title"]}</h2><p>{len(d["mc"])} אמריקאיות · {len(d["open"])} פתוחות · פתרון מנומק לכל תשובה</p><p class="xlast"></p></a>' for d in ex)
+    nq, nf = fifty()
+    cards = f'<a class="day" href="exam-60.html"><div class="d">תרגול</div><h2>{nq} שאלות ברמת המבחן</h2><p>{nf} מהן עם איור, גרף או טבלה · תשובה מיד אחרי כל שאלה</p></a>' + "".join(f'<a class="day xcard" href="exam-{d["id"]}.html" data-exam="{d["id"]}"><div class="d">{d["kind"]}</div><h2>{d["title"]}</h2><p>{len(d["mc"])} אמריקאיות · {len(d["open"])} פתוחות · פתרון מנומק לכל תשובה</p><p class="xlast"></p></a>' for d in ex)
     page("exams.html", "מבחנים – ביולוגיה של התא", "מבחן לדוגמה פתור ומבחני תרגול", f'''<header class="hero xhero"><div class="kicker">ביולוגיה של התא</div><h1>מבחנים</h1>
 <p class="lede">מתחילות מהמבחן לדוגמה של הקורס, ואז ממשיכות למבחני התרגול באותו מבנה. בכל שאלה מוסבר גם למה כל אחת מהתשובות האחרות לא נכונה.</p></header>
 <main class="xwrap"><div class="days xcards">{cards}</div>
