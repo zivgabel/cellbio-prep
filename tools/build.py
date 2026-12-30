@@ -50,10 +50,10 @@ def iso_text(t):
         return w1(r)
     def w1(r):
         tail = ""
-        while r and (r[-1] in " .,:-–" or (r[-1] == ")" and r.count(")") > r.count("(")) or (r[-1] in "([" )):
+        while r and (r[-1] in " .,:-–=" or (r[-1] == ")" and r.count(")") > r.count("(")) or (r[-1] in "([" )):
             tail = r[-1] + tail; r = r[:-1]
         lead = ""
-        while r and r[0] in "([" and r.count(r[0]) > r.count(")" if r[0] == "(" else "]"):
+        while r and (r[0] in " =" or r[0] in "([" and r.count(r[0]) > r.count(")" if r[0] == "(" else "]")):
             lead += r[0]; r = r[1:]
         if not r or re.fullmatch(r"[A-Za-z0-9]+|[A-Za-z ]+", r): return lead + r + tail
         return f'{lead}<bdi class="li" dir="ltr">{r}</bdi>{tail}'
