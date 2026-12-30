@@ -8,15 +8,19 @@
     var g = G[a.getAttribute('data-g')]; if (!g) return;
     if (cur === a && !pop.hidden) return;
     hide(); cur = a; a.classList.add('on'); a.setAttribute('aria-describedby', 'gl-pop');
+    var rs = a.getClientRects(); fill(g, a.getAttribute('data-g'), rs[0] || a.getBoundingClientRect());
+  }
+  function fill(g, id, r) {
     pop.innerHTML = '<h4>' + g.t + '</h4><span class="en" dir="ltr" lang="en">' + g.e + '</span>' + g.f + g.d +
-      '<a class="go" href="' + (here ? '' : 'glossary.html') + '#' + a.getAttribute('data-g') + '"' + (here ? '' : ' target="_blank" rel="noopener"') + '>להסבר המלא ←</a>';
+      '<a class="go" href="' + (here ? '' : 'glossary.html') + '#' + id + '"' + (here ? '' : ' target="_blank" rel="noopener"') + '>להסבר המלא ←</a>';
     pop.hidden = false;
-    var rs = a.getClientRects(), r = rs[0] || a.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, vw = document.documentElement.clientWidth;
+    var w = pop.offsetWidth, h = pop.offsetHeight, vw = document.documentElement.clientWidth;
     pop.style.left = (Math.min(Math.max(r.left + r.width / 2 - w / 2, 12), vw - w - 12) + scrollX) + 'px';
     var above = r.top - h - 8, below = r.bottom + 8; // above the word if it fits under the top bar, otherwise on the roomier side
     var top = above >= 56 || (below + h > innerHeight && r.top > innerHeight - r.bottom) ? above : below;
     pop.style.top = (top + scrollY) + 'px';
   }
+  window.showTerm = function (id, r) { if (G[id]) { hide(); fill(G[id], id, r); } }; // used by notes.js for a marked word
   function term(e) { return e.target.closest ? e.target.closest('.gl') : null; }
   function selecting() { var s = getSelection(); return s && !s.isCollapsed; }
   document.addEventListener('pointerover', function (e) {

@@ -90,7 +90,7 @@ def build(page, lines, inl, iso, fig, CH, DOCS):
                 if not os.path.exists(f"{DOCS}/img/g-{n}.webp"): ERR.append(f"glossary {i}: no picture g-{n}")
                 f = (f'<svg class="r3" viewBox="0 0 320 190" role="img" aria-label="{html.escape(t["alt"])}"><image href="img/g-{n}.webp" width="320" height="190"/>'
                      + (mols.letters(n) if n in mols.PLACE else "") + fig(t["lab"]) + "</svg>")
-            data[i] = dict(t=iso(t["name"]), e=t["en"], d=d, f=f)
+            data[i] = dict(t=iso(t["name"]), e=t["en"], a=t["al"], d=d, f=f)
             wh = [p for p in order if p in WHERE[i]]
             if not WHERE[i] and i != "fructose": ERR.append(f"glossary: {i} is not mentioned anywhere")
             chips = "".join(f'<a href="{p}{"#" + WHERE[i][p] if WHERE[i][p] else ""}">{names[p]}</a>' for p in wh)

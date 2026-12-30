@@ -64,3 +64,6 @@
 .topic>.un-ui{margin:0}
 .un-ui h3, .un-ui h4 { border: 0; padding: 0; }
 @media print { .un-end::after { content: none !important; } .un { background: none !important; } }
+.nohelp { margin-top: 14px !important; padding: 10px 14px; border-radius: 12px; background: var(--un-bg); color: var(--ink) !important; font-size: .98rem; }
+#un-add button[hidden] { display: none; }
+@media print { .nohelp { display: none; } }

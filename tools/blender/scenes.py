@@ -386,6 +386,33 @@ def f():
     vesicle(560, 38, 31, "red", "lred"); vesicle(652, 38, 28, "orange", "lorange")
     slab(rr(520, 164, 180, 13, 6), 90, "teal", -20, 5)
     for x, y, c in ((195, 98, "blue"), (195, 140, "orange"), (452, 80, "green"), (610, 116, "green")): vesicle(x, y, 11, "grey", "lgrey"); coat(x, y, 15, c)
+def bact(x, y, a=0, h=0, k=1.):
+    q = math.radians(a); c, s_ = math.cos(q) * 13 * k, math.sin(q) * 13 * k; tube([(x - c, y - s_), (x + c, y + s_)], 19 * k, "green", h)
+@fig("ch09-6", 720, 320)
+def f():
+    r = random.Random(5)
+    def dots(x, y, R, n, col, sz, h=-10):
+        for _ in range(n): a = r.random() * 6.28; q = R * r.random() ** .5; ball(x + q * math.cos(a), y + q * math.sin(a), sz, col, h)
+    slab("M20 38H66C76 38 78 44 78 52C80 82 112 82 114 52C114 44 116 38 126 38H700V50H128C126 50 126 52 126 56C120 96 72 96 66 56C66 52 66 50 64 50H20Z", 80, "teal", -40, 4)
+    ball(96, 56, 7, "purple")
+    for x, y in ((48, 122), (92, 150), (118, 112)): vesicle(x, y, 20, "teal", "lteal"); ball(x, y, 7, "purple", -4)
+    vesicle(235, 130, 46, "yellow", "lyellow"); dots(235, 130, 28, 4, "purple", 7); dots(235, 130, 32, 4, "yellow", 3.8)
+    for x in (222, 248): tube([(x, 90), (x, 108)], 6, "blue", 6)
+    vesicle(395, 130, 48, "orange", "lorange"); dots(395, 130, 28, 4, "purple", 7); dots(395, 130, 36, 11, "yellow", 3.8)
+    vesicle(592, 130, 58, "red", "lred"); dots(592, 130, 40, 9, "purple", 4); dots(592, 130, 44, 24, "yellow", 3.8)
+    for i, p in enumerate(((566, 112), (610, 100), (622, 142), (582, 158), (594, 128))): blob(*p, 10, 9, "orange", 9, i, .25, h=-6, sub=4)
+    golgi(262, 252, .52, 4, gap=48); vesicle(475, 260, 26, "red", "lred")
+    for i, p in enumerate(((466, 252), (484, 256), (474, 270))): blob(*p, 7.5, 7, "orange", 7, i, .25, h=-4, sub=4)
+@fig("ch09-7", 720, 240)
+def f():
+    for x in (95, 272, 448, 625): bowl(ell(x, 128, 58, 54), 40, 7, "teal", "lteal"); ball(x - 24, 150, 15, "purple", -8)
+    bact(95, 67, 0, 10)
+    bact(272, 54, 0, 6); tube([(236, 88), (228, 64), (234, 36), (252, 28)], 13, "teal", 4); tube([(308, 88), (316, 64), (310, 36), (292, 28)], 13, "teal", 4)
+    vesicle(452, 110, 28, "yellow", "lyellow", 6, 5); bact(452, 110, 20, 4); vesicle(484, 150, 14, "red", "lred", 6)
+    for p in ((480, 147), (488, 153)): ball(*p, 4, "orange", 4)
+    vesicle(632, 116, 34, "red", "lred", 6, 5); r = random.Random(2)
+    for i, p in enumerate(((620, 104), (644, 110), (630, 132))): blob(*p, 7.5, 7, "orange", 7, i, .25, h=2, sub=4)
+    for i in range(14): a = r.random() * 6.28; q = 25 * r.random() ** .5; ball(632 + q * math.cos(a), 116 + q * math.sin(a), 3.6, "green", 0)
 # ================================================================= chapter 10
 def minicell(x, y): bowl(rr(x - 52, y - 36, 104, 72, 22), 34, 7, "teal", "lteal")
 @fig("ch10-1", 720, 270)

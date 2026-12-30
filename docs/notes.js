@@ -93,8 +93,26 @@
   // "+ הערה" button that follows the selection
   function google(q) { window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener'); }
   var add = el('div'); add.id = 'un-add'; add.hidden = true; ui.appendChild(add);
-  add.appendChild(btn('+ הערה', '', function () { if (pending) openEditor(null, pending); hideAdd(); }));
-  add.appendChild(btn('חיפוש בגוגל', '', function () { if (pending) google(pending.quote); hideAdd(); }));
+  // "what is it?": the site's own explanation when the marked word is in the glossary, otherwise a Google search (exams load no glossary, so no hints there)
+  function lookup(q) {
+    var G = window.GLOSS, k = q.replace(/\u00a0/g, ' ').replace(/^[\s"'.,:;()\[\]?!–-]+|[\s".,:;()\[\]?!–-]+$/g, '').toLowerCase(), id, i, w;
+    if (!G || !k || k.length > 40) return null;
+    for (i = 0; i <= 3; i++) {                       // the word itself, then without up to three prefix letters
+      w = k.slice(i);
+      if (i && (w.length < 3 || !/^[ושכהבלמ]+$/.test(k.slice(0, i)))) break;
+      for (id in G) if (G[id].a.some(function (x) { return x.toLowerCase() === w; })) return id;
+    }
+    return null;
+  }
+  function explain(q) {
+    var id = lookup(q);
+    if (id && window.showTerm) return window.showTerm(id, pending.rect);
+    google(q.split(/\s+/).length > 6 ? q : 'מה זה ' + q + ' ביולוגיה');
+  }
+  add.appendChild(btn('מה זה?', '', function () { if (pending) explain(pending.quote); hideAdd(); }));
+  var noteB = btn('+ הערה', '', function () { if (pending) openEditor(null, pending); hideAdd(); });
+  add.appendChild(noteB);
+  add.appendChild(btn('גוגל', '', function () { if (pending) google(pending.quote); hideAdd(); }));
   add.addEventListener('pointerdown', function (e) { e.preventDefault(); }); // keep the selection alive
   add.addEventListener('mousedown', function (e) { e.preventDefault(); });
   var pending = null, selT;
@@ -109,9 +127,12 @@
     if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
     var r = sel.getRangeAt(0), anc = r.commonAncestorContainer;
     if (anc.nodeType !== 1) anc = anc.parentNode;
-    if (anc.closest && anc.closest('svg, .un-ui')) return null;
+    if (anc.closest && anc.closest('.un-ui')) return null;
     var sec = anc.closest && anc.closest(SEC);
-    if (!sec) return null;
+    if (!sec || anc.closest('svg, #gl-pop')) {       // headings, figure labels, explanations: search only, a note cannot be anchored there
+      var q = sel.toString().trim();
+      return q && q.length <= 200 ? { only: true, quote: q, rect: r.getBoundingClientRect() } : null;
+    }
     if (!sec.id) sec.id = 'main';
     var t = texts(sec), s = offsetOf(t, r.startContainer, r.startOffset), e = offsetOf(t, r.endContainer, r.endOffset);
     while (s < e && /\s/.test(t.text[s])) s++;
@@ -125,7 +146,7 @@
     selT = setTimeout(function () {
       var p = readSelection();
       if (!p) { if (!edBack.hidden) return; pending = null; hideAdd(); return; }
-      pending = p;
+      pending = p; noteB.hidden = !!p.only;
       var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
       var x = Math.min(Math.max(p.rect.left + p.rect.width / 2, 125), document.documentElement.clientWidth - 125);
       add.style.left = (x + scrollX) + 'px';

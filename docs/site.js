@@ -52,3 +52,13 @@ document.querySelectorAll(".xcard").forEach(c=>{try{const r=JSON.parse(localStor
 })();
 /* keep the current chapter visible in the top bar */
 document.querySelector(".topbar .on")?.scrollIntoView({inline:"center",block:"nearest"});
+/* wide figures on a phone: when the process in the picture starts on the left (label "1."), show that side first */
+(function(){
+  const go=()=>document.querySelectorAll("figure:not(.xfig)").forEach(f=>{
+    if(f.scrollWidth<=f.clientWidth+2) return;
+    const s=f.querySelector("svg"), t=[...f.querySelectorAll("text")].find(x=>/^\s*1\./.test(x.textContent)); if(!s||!t) return;
+    const a=s.getBoundingClientRect(), b=t.getBoundingClientRect();
+    if(b.left+b.width/2<a.left+a.width*.4){ f.classList.add("ltr-first"); f.scrollLeft=-f.scrollWidth; }
+  });
+  if(document.readyState==="complete") go(); else addEventListener("load",go);
+})();

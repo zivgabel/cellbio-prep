@@ -340,7 +340,7 @@ def chapter(i):
     prev = f'<a href="{CH[i-1][0]}.html">→ {CH[i-1][3]}</a>' if i else ""
     nxt = f'<a href="{CH[i+1][0]}.html">{CH[i+1][3]} ←</a>' if i + 1 < len(CH) else '<a href="exams.html">למבחנים ←</a>'
     main = "\n".join(body)
-    page(cid + ".html", title + " – ביולוגיה של התא", blurb, f'''<header class="part-head"><div class="d">{lec}</div><h1>{title}</h1><p>{iso(blurb)}</p><div class="toc">{toc}</div></header>
+    page(cid + ".html", title + " – ביולוגיה של התא", blurb, f'''<header class="part-head"><div class="d">{lec}</div><h1>{title}</h1><p>{iso(blurb)}</p><div class="toc">{toc}</div><p class="nohelp"><b>מילה לא מוכרת?</b> מסמנים אותה (בטלפון: לחיצה ארוכה) ולוחצים על <b>מה זה?</b>. אם היא במילון של האתר ההסבר נפתח כאן, ואם לא, נפתח חיפוש בגוגל. במילים עם קו מנוקד מספיק לגעת.</p></header>
 <main class="page"><div class="flow">
 {main}
 {tail}
